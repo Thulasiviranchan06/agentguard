@@ -1,0 +1,6 @@
+blocked_actions:
+  - delete_file
+  - send_money
+
+allowed_domains:
+  - company.com
