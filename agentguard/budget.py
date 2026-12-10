@@ -12,12 +12,14 @@ class Budget:
     def add_cost(self, cost: float) -> None:
         if cost < 0:
             raise ValueError("cost cannot be negative")
-        if self.spent + cost > self.limit:
+        new_total = round(self.spent + cost, 10)
+        if new_total > self.limit:
             raise BudgetExceeded(
                 f"Budget exceeded: limit {self.limit}, "
-                f"would spend {self.spent + cost:.4f}"
+                f"would spend {new_total:.4f}"
             )
-        self.spent += cost
+        self.spent = new_total
+
 
     @property
     def remaining(self) -> float:

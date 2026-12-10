@@ -30,3 +30,10 @@ def test_negative_cost_rejected():
 def test_zero_limit_rejected():
     with pytest.raises(ValueError):
         Budget(0)
+
+def test_repeated_small_costs_do_not_trigger_false_overspend():
+    b = Budget(0.3)
+    b.add_cost(0.1)
+    b.add_cost(0.1)
+    b.add_cost(0.1)
+    assert b.remaining == pytest.approx(0.0)
